@@ -63,11 +63,16 @@ The utility disables that overlay and the recording desktop notifications, and
 installs the `voxtype-bubble@mp-lb.dev` GNOME Shell extension from
 `artifacts/gnome-shell/` instead. While Voxtype records or transcribes, it shows
 a bubble at the bottom centre of the current monitor with a live level meter
-and a stop button (`voxtype record stop`). It reads only Voxtype's public
-runtime files, `$XDG_RUNTIME_DIR/voxtype/state` and `audio.sock`. GNOME on
-Wayland loads a newly installed extension after the next login. The extension
-declares only the GNOME Shell version it was tested on; check it after a GNOME
-upgrade.
+and a stop button (`voxtype record stop`). After you stop, it shows a
+shimmering "Transcribing" state, then the result: "Copied to clipboard" (or the
+matching text for other output modes), "No speech detected", or an error. It
+reads only Voxtype's public runtime files in `$XDG_RUNTIME_DIR/voxtype`:
+`state`, `audio.sock` and `outcome.json`. GNOME on Wayland loads `extension.js`
+only at login, so it is a small loader that reloads `bubble.js` and
+`bubble.css` whenever they change; rerunning the utility updates the bubble
+without logging out. A change to `extension.js` or `metadata.json` still needs
+a login. The extension declares only the GNOME Shell version it was tested on;
+check it after a GNOME upgrade.
 
 This setup does not require the `input` group. If that group was added solely
 for a previous built-in hotkey setup, remove it with

@@ -65,7 +65,9 @@ extension=voxtype-bubble@mp-lb.dev
 extension_source="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)/artifacts/gnome-shell/$extension"
 extension_target="${XDG_DATA_HOME:-$HOME/.local/share}/gnome-shell/extensions/$extension"
 mkdir -p "$extension_target"
-cp -- "$extension_source"/{metadata.json,extension.js,stylesheet.css} "$extension_target/"
+# extension.js loads at login and live-reloads bubble.js and bubble.css.
+cp -- "$extension_source"/{metadata.json,extension.js,bubble.css,bubble.js} "$extension_target/"
+rm -f -- "$extension_target/stylesheet.css"
 /usr/bin/python3 - "$extension" <<'PY'
 import sys
 from gi.repository import Gio
