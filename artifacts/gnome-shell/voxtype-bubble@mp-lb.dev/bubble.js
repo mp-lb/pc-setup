@@ -127,7 +127,13 @@ export class Bubble {
     // State handling.
 
     _readState() {
+        // Reads run on GIO's thread pool and can finish out of order when the
+        // state changes quickly (recording, transcribing, idle within a few
+        // milliseconds), so only the newest read may set the state.
+        const read = this._stateReads = (this._stateReads ?? 0) + 1;
         this._dir.get_child('state').load_contents_async(null, (file, res) => {
+            if (read !== this._stateReads)
+                return;
             let state = 'idle';
             try {
                 state = new TextDecoder().decode(file.load_contents_finish(res)[1]).trim();
@@ -305,10 +311,15 @@ export class Bubble {
     _startAnimation() {
         if (this._tick)
             return;
+        let ticks = 0;
         this._tick = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 33, () => {
             this._meter.queue_repaint();
             if (this._text.shimmer)
                 this._label.queue_repaint();
+            // Backstop for a missed file event: while the bubble claims a
+            // dictation is running, check the state file about once a second.
+            if (++ticks % 30 === 0 && this._state !== 'idle')
+                this._readState();
             return GLib.SOURCE_CONTINUE;
         });
     }
