@@ -123,6 +123,11 @@ Ubuntu setup also lets `systemd-oomd` kill the largest swap user when swap is
 nearly full, so memory exhaustion ends one process instead of freezing the
 desktop. See [memory watchdog](docs/memory-watchdog.md).
 
+Ubuntu setup also raises `fs.inotify.max_user_watches` to 524288 via
+`/etc/sysctl.d/60-inotify.conf`, so file watchers on large repos don't hit the
+kernel's watch limit. Run `bash os/ubuntu/configure-inotify.sh` to apply it on
+an existing machine.
+
 ## Repository layout
 
 - `start.sh` detects the OS and dispatches to the selected recipe.
