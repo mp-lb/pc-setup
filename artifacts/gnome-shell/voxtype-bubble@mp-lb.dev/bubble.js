@@ -7,7 +7,9 @@ import Cairo from 'cairo';
 import Clutter from 'gi://Clutter';
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
+import Meta from 'gi://Meta';
 import PangoCairo from 'gi://PangoCairo';
+import Shell from 'gi://Shell';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
@@ -52,6 +54,7 @@ export class Bubble {
     }
 
     destroy() {
+        this._releaseEscape();
         this._monitor?.cancel();
         this._monitor = null;
         this._actor?.destroy();
@@ -115,6 +118,7 @@ export class Bubble {
         this._actor.connect('destroy', () => {
             this._clearTimers();
             this._disconnect();
+            this._releaseEscape();
             this._actor = null;
         });
         Main.layoutManager.addTopChrome(this._actor);
@@ -152,6 +156,7 @@ export class Bubble {
         this._connect();
         this._refreshMode();
         this._stop.reactive = true;
+        this._grabEscape();
         this._crossfade(this._recRow, this._statusRow);
         this._show();
     }
@@ -159,12 +164,14 @@ export class Bubble {
     _enterTranscribing() {
         this._disconnect();
         this._stop.reactive = false;
+        this._grabEscape();
         this._setStatus({text: 'Transcribing', shimmer: true});
         this._crossfade(this._statusRow, this._recRow);
         this._show();
     }
 
     _enterDone() {
+        this._releaseEscape();
         this._disconnect();
         this._stop.reactive = false;
         this._dir.get_child('outcome.json').load_contents_async(null, (file, res) => {
@@ -185,6 +192,38 @@ export class Bubble {
             else
                 this._hide(); // Cancelled, an accidental tap, or no fresh outcome.
         });
+    }
+
+    // Escape cancels the dictation without output, so the clipboard keeps its
+    // contents. It is grabbed only while recording or transcribing, so apps
+    // receive Escape normally the rest of the time.
+    _grabEscape() {
+        if (this._escAction)
+            return;
+        const action = global.display.grab_accelerator('Escape', Meta.KeyBindingFlags.NONE);
+        if (action === Meta.KeyBindingAction.NONE) {
+            console.warn('Voxtype bubble: could not grab Escape');
+            return;
+        }
+        this._escAction = action;
+        this._escName = Meta.external_binding_name_for_action(action);
+        Main.wm.allowKeybinding(this._escName, Shell.ActionMode.NORMAL | Shell.ActionMode.OVERVIEW);
+        this._escSignal = global.display.connect('accelerator-activated', (_d, activated) => {
+            if (activated !== this._escAction)
+                return;
+            this._releaseEscape();
+            this._run(['record', 'cancel']);
+        });
+    }
+
+    _releaseEscape() {
+        if (!this._escAction)
+            return;
+        global.display.disconnect(this._escSignal);
+        global.display.ungrab_accelerator(this._escAction);
+        Main.wm.allowKeybinding(this._escName, Shell.ActionMode.NONE);
+        this._escAction = 0;
+        this._escSignal = 0;
     }
 
     _showResult({text, badge, icon, holdMs}) {

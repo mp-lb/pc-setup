@@ -63,7 +63,9 @@ The utility disables that overlay and the recording desktop notifications, and
 installs the `voxtype-bubble@mp-lb.dev` GNOME Shell extension from
 `artifacts/gnome-shell/` instead. While Voxtype records or transcribes, it shows
 a bubble at the bottom centre of the current monitor with a live level meter
-and a stop button (`voxtype record stop`). After you stop, it shows a
+and a stop button (`voxtype record stop`). Escape cancels the recording or
+transcription (`voxtype record cancel`) and discards it, leaving the clipboard
+unchanged; the bubble takes Escape only while it is showing. After you stop, it shows a
 shimmering "Transcribing" state, then the result: "Copied to clipboard" (or the
 matching text for other output modes), "No speech detected", or an error. It
 reads only Voxtype's public runtime files in `$XDG_RUNTIME_DIR/voxtype`:
