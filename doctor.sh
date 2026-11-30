@@ -75,6 +75,11 @@ check_command "Zapper" zap --version
 check_command "Clerk CLI" clerk --version
 check_command "AWS CLI" aws --version
 check_command "Google Cloud CLI" gcloud --version
+check_command "Render CLI" render --version
+check_command "Axiom CLI" axiom version
+check_command "Vercel CLI" vercel --version
+check_command "EAS CLI" eas --version
+check_command "Cloudflare CLI" cf --version
 check_command "Overmind" overmind --version
 check_command "Go Task" task --version
 check_command "lsof" lsof

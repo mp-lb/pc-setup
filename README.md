@@ -38,9 +38,14 @@ current and future checkouts under `~/Work` without prompting for trust.
 
 Setup configures npm's user-level global prefix as
 `~/.local/share/npm-global` and adds its `bin` directory to the shell PATH.
-Forum, Berth, Zapper, PM2 and Clerk are installed there with npm. Global
+Forum, Berth, Zapper, PM2, Clerk, Vercel, EAS and Cloudflare (`cf`) CLIs are
+installed there with npm. Global
 packages and `npm link` links share this location across all mise Node versions.
 Project dependencies remain in each project's `node_modules`.
+
+The Render and Axiom CLIs are global mise tools installed from their GitHub
+releases. The AWS, Google Cloud and GitHub CLIs come from the OS package
+manager.
 
 To configure the prefix and install or update host CLIs, run:
 

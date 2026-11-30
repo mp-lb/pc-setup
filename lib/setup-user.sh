@@ -29,7 +29,8 @@ setup_user() {
   esac
 
   log "Installing default mise tools."
-  mise use --global node@lts pnpm@latest aqua:go-task/task@latest
+  mise use --global node@lts pnpm@latest aqua:go-task/task@latest \
+    'github:render-oss/cli[bin=render]@latest' github:axiomhq/cli@latest
   "$PC_SETUP_REPO_PATH/bin/install-host-clis"
 
   if ! fm auth status | grep -Fxq 'Authenticated'; then

@@ -38,6 +38,11 @@ print_version "zap" zap --version
 print_version "clerk" clerk --version
 print_version "aws" aws --version
 print_version "gcloud" gcloud --version
+print_version "render" render --version
+print_version "axiom" axiom version
+print_version "vercel" vercel --version
+print_version "eas" eas --version
+print_version "cf" cf --version
 print_version "tree" tree --version
 print_version "task" task --version
 print_version "overmind" overmind --version
