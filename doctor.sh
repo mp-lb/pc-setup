@@ -69,6 +69,7 @@ check_command "mise" mise
 check_command "Node" node --version
 check_command "pnpm" pnpm --version
 check_command "Claude Code" claude --version
+check_command "Codex CLI" codex --version
 check_command "Forum" fm --version
 check_command "Berth" berth --version
 check_command "Zapper" zap --version
@@ -103,7 +104,7 @@ else
   error "npm: expected ~/.local/share/npm-global; run bin/install-host-clis"
   failures=$((failures + 1))
 fi
-for host_cli in fm berth zap pm2 clerk; do
+for host_cli in fm berth zap pm2 clerk codex; do
   if [ "$(command -v "$host_cli")" != "$HOME/.local/share/npm-global/bin/$host_cli" ]; then
     error "$host_cli: not resolving through the shared npm prefix"
     failures=$((failures + 1))

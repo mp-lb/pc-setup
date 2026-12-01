@@ -8,7 +8,8 @@ PC setup owns the host substrate and portable desktop preferences:
 
 - OS package managers and host CLI tools
 - mise installation and global default tools
-- Claude Code installation
+- Claude Code and Codex CLI installation
+- service plugins for Codex and Claude Code
 - global instructions and Forum skills for Codex and Claude Code
 - the Forum, production Berth, and Zapper CLI installs
 - GitHub authentication and Git credential helper setup

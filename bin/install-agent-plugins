@@ -1,0 +1,54 @@
+#!/bin/bash
+
+# Installs the service plugins that exist for both Claude Code and Codex.
+# Keep both lists to the same services; anything else falls back to its CLI.
+
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../lib/paths.sh"
+source "$PC_SETUP_REPO_PATH/lib/output.sh"
+source "$PC_SETUP_REPO_PATH/lib/runtime-path.sh"
+
+if command -v mise >/dev/null 2>&1; then
+  PATH="$(mise exec -- printenv PATH)"
+  export PATH
+fi
+
+claude_marketplace=claude-plugins-official
+claude_plugins=(
+  aws-core      # AWS
+  cloudflare    # Cloudflare
+  github        # GitHub
+  mongodb-atlas # MongoDB Atlas
+  render        # Render
+  vercel        # Vercel
+)
+
+codex_marketplace=openai-curated-remote
+codex_plugins=(
+  app-6a0b1644959c8191a6ecd016190651cd # AWS
+  app-6a99ceead2c481919fb44845267235c4 # Cloudflare
+  github                               # GitHub
+  app-6a5fa5e2392c8191824fb0340191afba # MongoDB Atlas
+  app-6a624c56bfe081918f7544f7d58f6faf # Render
+  vercel                               # Vercel
+)
+
+log "Installing Claude Code plugins."
+if ! claude plugin marketplace list | grep -Fq "$claude_marketplace"; then
+  claude plugin marketplace add anthropics/claude-plugins-official
+fi
+for plugin in "${claude_plugins[@]}"; do
+  claude plugin install --scope user --yes "$plugin@$claude_marketplace"
+done
+
+log "Installing Codex plugins."
+# Codex plugins come from the ChatGPT account's curated marketplace.
+codex login status >/dev/null 2>&1 || codex login
+for plugin in "${codex_plugins[@]}"; do
+  codex plugin add "$plugin@$codex_marketplace" >/dev/null
+  note "Codex plugin ready: $plugin"
+done
+
+success "Agent plugins installed. Each one asks you to sign in to its service the first time you use it."

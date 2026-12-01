@@ -32,6 +32,7 @@ print_version "node" node --version
 print_version "npm" npm --version
 print_version "pnpm" pnpm --version
 print_version "claude" claude --version
+print_version "codex" codex --version
 print_version "fm" fm --version
 print_version "berth" berth --version
 print_version "zap" zap --version

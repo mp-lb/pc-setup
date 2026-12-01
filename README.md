@@ -1,8 +1,8 @@
 # PC setup
 
 PC setup bootstraps MAP Lab development machines on macOS and Ubuntu. It
-installs host tools, mise-managed runtimes, Claude Code, the Forum, Berth and
-Zapper CLIs, and global instructions and skills for Codex and Claude Code. It also configures GitHub credentials,
+installs host tools, mise-managed runtimes, Claude Code, the Codex CLI, the Forum, Berth and
+Zapper CLIs, and global instructions, skills and service plugins for Codex and Claude Code. It also configures GitHub credentials,
 a shell profile bridge and MAP Lab AWS SSO profiles. On Ubuntu GNOME it also
 applies portable desktop appearance preferences and the bundled wallpaper.
 
@@ -38,7 +38,7 @@ current and future checkouts under `~/Work` without prompting for trust.
 
 Setup configures npm's user-level global prefix as
 `~/.local/share/npm-global` and adds its `bin` directory to the shell PATH.
-Forum, Berth, Zapper, PM2, Clerk, Vercel, EAS and Cloudflare (`cf`) CLIs are
+Forum, Berth, Zapper, PM2, Clerk, Vercel, EAS, Cloudflare (`cf`) and Codex CLIs are
 installed there with npm. Global
 packages and `npm link` links share this location across all mise Node versions.
 Project dependencies remain in each project's `node_modules`.
@@ -221,6 +221,23 @@ To refresh instructions and skills without rerunning machine setup:
 
 If Forum access fails, run `fm auth login` and retry. Edit shared instructions
 and MAP Lab skills in Forum rather than their generated local copies.
+
+## Agent plugins
+
+Setup installs service plugins for both Claude Code and Codex with
+`./bin/install-agent-plugins`. It only includes services that have a plugin on
+both platforms: AWS, Cloudflare, GitHub, MongoDB Atlas, Render and Vercel.
+Agents use the CLI for everything else (and as a fallback when a plugin is
+missing).
+
+Claude Code plugins come from the `claude-plugins-official` marketplace. Codex
+plugins come from the ChatGPT account's `openai-curated-remote` marketplace,
+so setup runs `codex login` first if needed. Some Codex plugins only have
+opaque `app-…` IDs; the script comments say which service each one is. Each
+plugin asks you to sign in to its service the first time you use it.
+
+Expo has a Claude Code plugin but no confirmed official Codex plugin, so it is
+not installed.
 
 ## Uninstall legacy runtime state
 

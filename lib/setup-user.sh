@@ -38,6 +38,7 @@ setup_user() {
   fi
   "$PC_SETUP_REPO_PATH/bin/install-global-instructions"
   "$PC_SETUP_REPO_PATH/bin/install-skills"
+  "$PC_SETUP_REPO_PATH/bin/install-agent-plugins"
 
   "$PC_SETUP_REPO_PATH/bin/install-shell"
 
