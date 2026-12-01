@@ -158,6 +158,8 @@ export class Bubble {
 
     _enterRecording() {
         this._clearHoldTimer();
+        // A new recording can start while the last result is still showing.
+        this._actor.remove_style_pseudo_class('success');
         this._levels.fill(0);
         this._connect();
         this._refreshMode();
