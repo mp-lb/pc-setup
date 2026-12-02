@@ -1,7 +1,7 @@
 """Small, removable Nautilus 50 sidebar customization.
 
 Nautilus has no public sidebar customization API. Match its widget type and row
-URI properties, leaving navigation and context menus to the original widgets.
+URI properties: fixed places first, then mounted drives below a divider, leaving navigation and context menus to the original widgets.
 """
 
 from pathlib import Path
@@ -54,10 +54,29 @@ class PcSetupSidebar(GObject.GObject, Nautilus.MenuProvider):
                 self.window_added(app, window)
         return GLib.SOURCE_REMOVE
 
+    def is_drive(self, row):
+        if row is None or row.find_property("section-type") is None:
+            return False
+        section = row.get_property("section-type")
+        return getattr(section, "value_nick", "").endswith("mounts")
+
     def rank(self, row):
         if row.find_property("uri") is None:
             return 99
+        if self.is_drive(row):
+            return 50
         return self.order.get(row.get_property("uri"), 99)
+
+    def compare(self, first, second):
+        a, b = self.rank(first), self.rank(second)
+        if a != b or a != 50:
+            return a - b
+        return GLib.utf8_collate(first.get_property("label") or "",
+                                 second.get_property("label") or "")
+
+    def header(self, row, before):
+        divider = self.is_drive(row) and before is not None and not self.is_drive(before)
+        row.set_header(Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL) if divider else None)
 
     def window_added(self, app, window):
         attempts = 0
@@ -70,8 +89,8 @@ class PcSetupSidebar(GObject.GObject, Nautilus.MenuProvider):
                 return attempts < 30 and window.get_application() is not None
             # These callbacks also handle rows rebuilt after bookmark/mount changes.
             box.set_filter_func(lambda row: self.rank(row) < 99)
-            box.set_sort_func(lambda first, second: self.rank(first) - self.rank(second))
-            box.set_header_func(lambda row, before: row.set_header(None))
+            box.set_sort_func(self.compare)
+            box.set_header_func(self.header)
             return GLib.SOURCE_REMOVE
 
         GLib.timeout_add(100, attach)

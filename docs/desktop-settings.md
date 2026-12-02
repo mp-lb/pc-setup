@@ -81,10 +81,11 @@ reapplying restores the managed preferences.
 The desktop installer also runs `os/ubuntu/apply-files-settings.sh`. It sets
 Nautilus's default to list view and replaces its bookmarks with Downloads and
 Work (`~/Work`). A small user extension filters and orders the
-native sidebar rows: Home, Downloads, Work, Network, Trash. The actual
-folders and normal navigation/context menus are preserved. Other sidebar entries,
-including mounted devices, are hidden; devices remain accessible through Network
-or their filesystem paths. Recent-file tracking is unchanged.
+native sidebar rows: Home, Downloads, Work, Network, Trash, then drives and
+devices below a divider. The actual folders and normal navigation/context menus
+(including eject/unlock) are preserved. Other sidebar entries are hidden.
+Fstab mounts appear only with the `x-gvfs-show` option (optionally
+`x-gvfs-name=<label>`). Recent-file tracking is unchanged.
 
 This customization requires Ubuntu's `python3-nautilus` package and Nautilus 50.
 It uses internal sidebar widgets because Nautilus exposes no sidebar settings;
