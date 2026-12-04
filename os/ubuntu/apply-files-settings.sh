@@ -56,8 +56,10 @@ if not backup.exists():
         'view': subprocess.check_output(['gsettings', 'get', *setting], text=True).strip(),
     }))
 downloads = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
+pictures = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)
 folders = [(Path(downloads or Path.home() / 'Downloads'), 'Downloads'),
-           (Path.home() / 'Work', 'Work')]
+           (Path.home() / 'Work', 'Work'),
+           (Path(pictures or Path.home() / 'Pictures') / 'Screenshots', 'Screenshots')]
 for folder, _ in folders:
     folder.mkdir(parents=True, exist_ok=True)
 bookmarks.parent.mkdir(parents=True, exist_ok=True)

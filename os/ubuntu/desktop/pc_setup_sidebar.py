@@ -41,8 +41,11 @@ class PcSetupSidebar(GObject.GObject, Nautilus.MenuProvider):
         super().__init__()
         home = Path.home()
         downloads = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DOWNLOAD)
+        pictures = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)
         locations = [home.as_uri(), Path(downloads or home / "Downloads").as_uri(),
-                     (home / "Work").as_uri(), "x-network-view:///", "trash:///"]
+                     (home / "Work").as_uri(),
+                     (Path(pictures or home / "Pictures") / "Screenshots").as_uri(),
+                     "x-network-view:///", "trash:///"]
         self.order = {uri: i for i, uri in enumerate(locations)}
         GLib.idle_add(self.start)
 

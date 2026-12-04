@@ -79,9 +79,10 @@ reapplying restores the managed preferences.
 ## Files sidebar and list view
 
 The desktop installer also runs `os/ubuntu/apply-files-settings.sh`. It sets
-Nautilus's default to list view and replaces its bookmarks with Downloads and
-Work (`~/Work`). A small user extension filters and orders the
-native sidebar rows: Home, Downloads, Work, Network, Trash, then drives and
+Nautilus's default to list view and replaces its bookmarks with Downloads, Work
+(`~/Work`) and Screenshots (`~/Pictures/Screenshots`). A small user extension
+filters and orders the native sidebar rows: Home, Downloads, Work, Screenshots,
+Network, Trash, then drives and
 devices below a divider. The actual folders and normal navigation/context menus
 (including eject/unlock) are preserved. Other sidebar entries are hidden.
 Fstab mounts appear only with the `x-gvfs-show` option (optionally
