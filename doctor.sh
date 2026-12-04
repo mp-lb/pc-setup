@@ -83,6 +83,7 @@ check_command "EAS CLI" eas --version
 check_command "Cloudflare CLI" cf --version
 check_command "Overmind" overmind --version
 check_command "Go Task" task --version
+check_command "Typst" typst --version
 check_command "lsof" lsof
 check_command "tree" tree --version
 check_command "zsh" zsh --version

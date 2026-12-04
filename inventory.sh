@@ -47,6 +47,7 @@ print_version "cf" cf --version
 print_version "tree" tree --version
 print_version "task" task --version
 print_version "overmind" overmind --version
+print_version "typst" typst --version
 print_version "docker" docker --version
 
 echo
