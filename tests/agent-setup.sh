@@ -20,6 +20,12 @@ case "$*" in
       empty) printf ' \n\t' ;;
       *) printf '# Shared instructions\n\nKeep it simple.\n' ;;
     esac ;;
+  'read wip/delivery-policies.json --store felixsebastian/personal')
+    case "${TEST_FETCH:-ok}" in
+      fail) printf 'Forbidden' >&2; exit 1 ;;
+      empty) printf ' \n\t' ;;
+      *) printf '{"forum":{"push":"eager","target":"main"}}\n' ;;
+    esac ;;
   'skills / --store mp-lb/skills --agents all --global')
     printf '%s\n' "$*" >> "$HOME/skills-calls"
     [ "${TEST_FETCH:-ok}" != fail ] ;;
@@ -37,8 +43,12 @@ STUB
 chmod +x "$test_home/.local/bin/"*
 
 run_installer() {
-  env -i HOME="$test_home" PATH=/usr/bin:/bin PC_SETUP_REPO_PATH="$REPO" \
-    TEST_FETCH="${fetch_mode:-ok}" /bin/bash "$REPO/bin/$1"
+  local script="$1"
+  shift
+  env -i HOME="$test_home" PATH=/usr/bin:/bin \
+    PC_SETUP_REPO_PATH="$REPO" \
+    PC_SETUP_WORKSPACE="$test_home/Work" \
+    TEST_FETCH="${fetch_mode:-ok}" /bin/bash "$REPO/bin/$script" "$@"
 }
 
 run_installer install-global-instructions
@@ -65,4 +75,32 @@ if run_installer install-skills; then
   exit 1
 fi
 [ "$(wc -l < "$test_home/skills-calls" | tr -d ' ')" = 1 ]
+
+fetch_mode=fail
+run_installer install-work-scaffold
+for scaffold_dir in _scratch _instances _archive _meta; do
+  [ -d "$test_home/Work/$scaffold_dir" ]
+done
+[ ! -e "$test_home/Work/_meta/delivery-policies.json" ]
+
+fetch_mode=ok
+run_installer install-work-scaffold
+printf '{"forum":{"push":"eager","target":"main"}}\n' > "$test_root/expected-policies"
+cmp "$test_root/expected-policies" "$test_home/Work/_meta/delivery-policies.json"
+
+printf '{"forum":{"push":"local_only","target":"main"}}\n' > "$test_home/Work/_meta/delivery-policies.json"
+run_installer install-work-scaffold
+grep -Fq '"local_only"' "$test_home/Work/_meta/delivery-policies.json"
+
+fetch_mode=fail
+if run_installer install-work-scaffold --force; then
+  echo 'Expected forced work scaffold sync to fail when Forum fetch fails' >&2
+  exit 1
+fi
+grep -Fq '"local_only"' "$test_home/Work/_meta/delivery-policies.json"
+
+fetch_mode=ok
+run_installer install-work-scaffold --force
+cmp "$test_root/expected-policies" "$test_home/Work/_meta/delivery-policies.json"
+
 printf 'Agent setup tests passed.\n'

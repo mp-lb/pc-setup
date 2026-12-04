@@ -225,8 +225,14 @@ To refresh instructions and skills without rerunning machine setup:
 
 ```bash
 ./bin/install-global-instructions
+./bin/install-work-scaffold
 ./bin/install-skills
 ```
+
+`./bin/install-work-scaffold` creates the `~/Work` special subdirectories
+(`_scratch`, `_instances`, `_archive`, and `_meta`) and seeds
+`~/Work/_meta/delivery-policies.json` from Forum when accessible. Existing
+local edits are preserved unless `--force` is passed.
 
 If Forum access fails, run `fm auth login` and retry. Edit shared instructions
 and MAP Lab skills in Forum rather than their generated local copies.

@@ -1,0 +1,72 @@
+#!/bin/bash
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/../lib/paths.sh"
+source "$PC_SETUP_REPO_PATH/lib/output.sh"
+source "$PC_SETUP_REPO_PATH/lib/runtime-path.sh"
+
+force=false
+for arg in "$@"; do
+  case "$arg" in
+    --force) force=true ;;
+    *)
+      error "Unknown option: $arg (supported: --force)"
+      exit 1
+      ;;
+  esac
+done
+
+if command -v mise >/dev/null 2>&1; then
+  PATH="$(mise exec -- printenv PATH)"
+  export PATH
+fi
+
+work_dir="$PC_SETUP_WORKSPACE"
+meta_dir="$work_dir/_meta"
+policies_file="$meta_dir/delivery-policies.json"
+policies_store="${DELIVERY_POLICIES_STORE:-felixsebastian/personal}"
+policies_path="${DELIVERY_POLICIES_PATH:-wip/delivery-policies.json}"
+
+log "Ensuring Work folder scaffold under $work_dir."
+mkdir -p \
+  "$work_dir/_scratch" \
+  "$work_dir/_instances" \
+  "$work_dir/_archive" \
+  "$meta_dir"
+success "Work scaffold ready under $work_dir."
+
+if ! command -v fm >/dev/null 2>&1; then
+  note "Forum CLI (fm) not found; skipped syncing $policies_file."
+  exit 0
+fi
+
+if ! policies=$(fm read "$policies_path" --store "$policies_store" 2>/dev/null); then
+  if [ "$force" = true ]; then
+    error "Could not fetch $policies_store::$policies_path from Forum."
+    exit 1
+  fi
+  note "Skipped syncing $policies_file ($policies_store::$policies_path not accessible)."
+  exit 0
+fi
+
+if [[ ! "$policies" =~ [^[:space:]] ]]; then
+  if [ "$force" = true ]; then
+    error "Forum returned empty content for $policies_store::$policies_path; existing file preserved."
+    exit 1
+  fi
+  note "Forum returned empty content for $policies_store::$policies_path; skipped."
+  exit 0
+fi
+
+if [ ! -e "$policies_file" ] && [ ! -L "$policies_file" ]; then
+  printf '%s\n' "$policies" > "$policies_file"
+  success "Seeded $policies_file from $policies_store::$policies_path."
+elif [ "$force" = true ]; then
+  printf '%s\n' "$policies" > "$policies_file"
+  success "Updated $policies_file from $policies_store::$policies_path."
+elif printf '%s\n' "$policies" | cmp -s - "$policies_file"; then
+  success "Local $policies_file matches $policies_store::$policies_path."
+else
+  note "Kept existing $policies_file (differs from $policies_store::$policies_path; pass --force to overwrite)."
+fi
