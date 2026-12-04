@@ -176,6 +176,15 @@ instructions linked above before rerunning it. Doctor requires the local daemon,
 Compose and Buildx, and checks that Docker and containerd are running and enabled
 at boot. Ubuntu desktop apps remain outside the base install.
 
+Install optional Ubuntu desktop apps (currently OBS Studio) from Flathub as
+user-level Flatpaks:
+
+```bash
+bash ~/Work/pc-setup/os/ubuntu/install-optional-apps.sh
+```
+
+The app list lives in `os/ubuntu/flatpak-apps.txt`.
+
 ## Google Cloud CLI and Overmind
 
 Setup installs the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install-sdk)
