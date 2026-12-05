@@ -6,8 +6,8 @@ Zapper CLIs, and global instructions, skills and service plugins for Codex and C
 a shell profile bridge and MAP Lab AWS SSO profiles. On Ubuntu GNOME it also
 applies portable desktop appearance preferences and the bundled wallpaper.
 
-Ubuntu setup includes Vim for terminal editing. Doctor checks that it is available,
-and inventory reports its installed package version.
+Ubuntu setup includes Vim for terminal editing and the Antigravity CLI (`agy`).
+Doctor checks that they are available, and inventory reports their installed versions.
 
 ## Install
 

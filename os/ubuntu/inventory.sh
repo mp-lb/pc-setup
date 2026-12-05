@@ -8,6 +8,7 @@ while IFS= read -r package; do
 done < "$PC_SETUP_REPO_PATH/os/ubuntu/apt-packages.txt"
 
 echo
+print_version "agy" agy --version
 print_version "Docker Compose" docker compose version
 print_version "Docker Buildx" docker buildx version
 for service in docker.service containerd.service; do

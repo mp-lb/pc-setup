@@ -28,6 +28,7 @@ bash "$PC_SETUP_REPO_PATH/os/ubuntu/configure-inotify.sh"
 export PATH="$HOME/.local/bin:$PATH"
 command -v mise >/dev/null 2>&1 || curl -fsSL https://mise.run | sh
 command -v claude >/dev/null 2>&1 || curl -fsSL https://claude.ai/install.sh | bash
+command -v agy >/dev/null 2>&1 || curl -fsSL https://antigravity.google/cli/install.sh | bash
 
 mise use --global --fuzzy overmind@latest
 
