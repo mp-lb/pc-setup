@@ -1,3 +1,5 @@
+check_command "Fitout" fitout --version
+check_command "Flatpak" flatpak --version
 check_command "Antigravity CLI" agy --version
 check_command "Vim" vim --version
 check_command "Docker CLI" docker --version

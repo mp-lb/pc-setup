@@ -1,6 +1,7 @@
 awscli
 ca-certificates
 curl
+flatpak
 gh
 git
 gnupg

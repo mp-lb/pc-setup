@@ -55,7 +55,7 @@ layers.
 When adding a tool:
 
 1. Put required host CLI tools in the OS package list or recipe.
-2. Keep optional heavy apps outside the default bootstrap.
+2. Put desktop apps in `config/fitout.yaml`; Fitout asks before installing them.
 3. Use mise for language and runtime versions.
 4. Add or update doctor and inventory checks when useful.
 

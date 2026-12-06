@@ -25,6 +25,9 @@ fi
 
 brew bundle --file "$PC_SETUP_REPO_PATH/os/macos/Brewfile"
 
+# Ask which desktop apps to install early, so the rest of setup runs unattended.
+bash "$PC_SETUP_REPO_PATH/lib/apply-fitout.sh"
+
 source "$PC_SETUP_REPO_PATH/os/macos/login-shell.sh"
 source "$PC_SETUP_REPO_PATH/lib/setup-user.sh"
 setup_user

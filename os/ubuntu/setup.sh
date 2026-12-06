@@ -20,6 +20,9 @@ fi
 mapfile -t packages < "$PC_SETUP_REPO_PATH/os/ubuntu/apt-packages.txt"
 sudo apt-get install -y "${packages[@]}"
 
+# Ask which desktop apps to install early, so the rest of setup runs unattended.
+bash "$PC_SETUP_REPO_PATH/lib/apply-fitout.sh"
+
 bash "$PC_SETUP_REPO_PATH/os/ubuntu/install-gcloud.sh"
 bash "$PC_SETUP_REPO_PATH/os/ubuntu/install-docker.sh"
 bash "$PC_SETUP_REPO_PATH/os/ubuntu/configure-memory-watchdog.sh"

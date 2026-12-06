@@ -148,13 +148,27 @@ an existing machine.
 ./inventory.sh
 ```
 
-## Containers and optional apps
+## Desktop apps
 
-On macOS, install OrbStack separately:
+Desktop apps are listed in [`config/fitout.yaml`](config/fitout.yaml) and
+installed by [Fitout](https://github.com/mp-lb/fitout). Early in setup, Fitout
+asks which apps you want on this machine and remembers the answers. On macOS it
+installs them as Homebrew casks; on Ubuntu as per-user Flatpaks. Apps without an
+automated install (for example ComfyUI) are listed with download links at the
+end.
+
+To install Fitout and apply the list on an existing machine, or after adding
+apps to it:
 
 ```bash
-brew bundle --file os/macos/Brewfile.apps
+bash ~/Work/pc-setup/lib/apply-fitout.sh
 ```
+
+To choose again: `fitout apply --reselect --file ~/Work/pc-setup/config/fitout.yaml`.
+
+## Containers
+
+On macOS, OrbStack is offered as a desktop app (see above).
 
 On Ubuntu, setup installs [Docker Engine](https://docs.docker.com/engine/install/ubuntu/),
 the Docker CLI, Buildx and Compose from Docker's signed apt repository. It starts
@@ -174,16 +188,7 @@ The installer refuses package changes that would remove an existing container
 runtime. If apt reports conflicting distro packages, follow Docker's migration
 instructions linked above before rerunning it. Doctor requires the local daemon,
 Compose and Buildx, and checks that Docker and containerd are running and enabled
-at boot. Ubuntu desktop apps remain outside the base install.
-
-Install optional Ubuntu desktop apps (currently OBS Studio) from Flathub as
-user-level Flatpaks:
-
-```bash
-bash ~/Work/pc-setup/os/ubuntu/install-optional-apps.sh
-```
-
-The app list lives in `os/ubuntu/flatpak-apps.txt`.
+at boot.
 
 ## Google Cloud CLI and Overmind
 

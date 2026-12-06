@@ -1,0 +1,84 @@
+# Desktop apps for MAP Lab workstations, installed by Fitout
+# (https://github.com/mp-lb/fitout). Setup asks which ones you want the first
+# time it sees each app; run `fitout apply --reselect --file <this file>` to
+# choose again.
+apps:
+  1password:
+    name: 1Password
+    url: https://1password.com/downloads
+    macos: { cask: 1password }
+    # Linux: manual. The Flatpak build is sandboxed, which limits browser
+    # integration; 1Password's own apt/dnf packages avoid that.
+
+  artcraft:
+    name: ArtCraft launcher
+    url: https://getartcraft.com/apps
+
+  blender:
+    name: Blender
+    url: https://www.blender.org/download/
+    macos: { cask: blender }
+    linux: { flatpak: org.blender.Blender }
+
+  comfyui:
+    name: ComfyUI
+    url: https://www.comfy.org/download
+
+  forum:
+    name: Forum
+    url: https://forumlabs.net/
+
+  ladybird:
+    name: Ladybird
+    url: https://ladybird.org
+    macos: { cask: ladybird }
+    linux:
+      flatpak: org.ladybird.Ladybird
+      ref: https://flatpak.ladybird.org/ladybird.flatpakref
+
+  obs-studio:
+    name: OBS Studio
+    url: https://obsproject.com/download
+    macos: { cask: obs }
+    linux: { flatpak: com.obsproject.Studio }
+
+  obsidian:
+    name: Obsidian
+    url: https://obsidian.md/download
+    macos: { cask: obsidian }
+    linux: { flatpak: md.obsidian.Obsidian }
+
+  orbstack:
+    name: OrbStack
+    url: https://orbstack.dev/download
+    platforms: [macos]
+    macos: { cask: orbstack }
+
+  pinta:
+    name: Pinta
+    url: https://www.pinta-project.com/
+    macos: { cask: pinta }
+    linux: { flatpak: com.github.PintaProject.Pinta }
+
+  signal:
+    name: Signal
+    url: https://signal.org/download/
+    macos: { cask: signal }
+    linux: { flatpak: org.signal.Signal }
+
+  simplcode:
+    name: Simplcode
+    url: https://github.com/mp-lb/releases/releases?q=simplcode-desktop
+
+  spotify:
+    name: Spotify
+    url: https://www.spotify.com/download/
+    macos: { cask: spotify }
+    linux: { flatpak: com.spotify.Client }
+
+  sublime-text:
+    name: Sublime Text
+    url: https://www.sublimetext.com/download
+    macos: { cask: sublime-text }
+    # Linux: manual. The Flatpak build is sandboxed, so Sublime can't reach host
+    # tools such as mise runtimes; Sublime's own apt/dnf repository avoids that.
