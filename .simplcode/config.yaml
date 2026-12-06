@@ -1,3 +1,5 @@
 slug: pc-setup
 type: github
 remote: mp-lb/pc-setup
+emoji: 💻
+description: MAP Lab development-machine setup.
