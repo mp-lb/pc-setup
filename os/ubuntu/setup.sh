@@ -24,6 +24,7 @@ sudo apt-get install -y "${packages[@]}"
 bash "$PC_SETUP_REPO_PATH/lib/apply-fitout.sh"
 
 bash "$PC_SETUP_REPO_PATH/os/ubuntu/install-gcloud.sh"
+bash "$PC_SETUP_REPO_PATH/os/ubuntu/install-1password-cli.sh"
 bash "$PC_SETUP_REPO_PATH/os/ubuntu/install-docker.sh"
 bash "$PC_SETUP_REPO_PATH/os/ubuntu/configure-memory-watchdog.sh"
 bash "$PC_SETUP_REPO_PATH/os/ubuntu/configure-inotify.sh"

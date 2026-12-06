@@ -39,6 +39,7 @@ print_version "zap" zap --version
 print_version "clerk" clerk --version
 print_version "aws" aws --version
 print_version "gcloud" gcloud --version
+print_version "op" op --version
 print_version "render" render --version
 print_version "axiom" axiom version
 print_version "vercel" vercel --version

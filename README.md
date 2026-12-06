@@ -190,6 +190,21 @@ instructions linked above before rerunning it. Doctor requires the local daemon,
 Compose and Buildx, and checks that Docker and containerd are running and enabled
 at boot.
 
+## 1Password CLI
+
+Setup installs the [1Password CLI](https://developer.1password.com/docs/cli/get-started/)
+(`op`) on both platforms: through Homebrew on macOS and 1Password's signed apt
+repository on Ubuntu. Doctor requires it on both platforms.
+
+To sign in, open the 1Password desktop app and turn on Settings → Developer →
+"Integrate with 1Password CLI". `op` then unlocks through the app.
+
+To add or update it on an existing Ubuntu machine without rerunning setup:
+
+```bash
+bash os/ubuntu/install-1password-cli.sh
+```
+
 ## Google Cloud CLI and Overmind
 
 Setup installs the [Google Cloud CLI](https://docs.cloud.google.com/sdk/docs/install-sdk)
