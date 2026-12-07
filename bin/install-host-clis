@@ -8,7 +8,7 @@ source "$PC_SETUP_REPO_PATH/lib/runtime-path.sh"
 
 prefix="$HOME/.local/share/npm-global"
 packages=()
-for package in @mp-lb/forum-cli @mp-lb/berth @mp-lb/zapper pm2 clerk vercel eas-cli cf @openai/codex; do
+for package in @mp-lb/forum-cli @mp-lb/zapper pm2 clerk vercel eas-cli cf @openai/codex; do
   # npm link stores a symlink here. Keep local development checkouts selected.
   if [ -L "$prefix/lib/node_modules/$package" ]; then
     printf 'Keeping local link: %s\n' "$package"

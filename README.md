@@ -1,7 +1,7 @@
 # PC setup
 
 PC setup bootstraps MAP Lab development machines on macOS and Ubuntu. It
-installs host tools, mise-managed runtimes, Claude Code, the Codex CLI, the Forum, Berth and
+installs host tools, mise-managed runtimes, Claude Code, the Codex CLI, the Forum and
 Zapper CLIs, and global instructions, skills and service plugins for Codex and Claude Code. It also configures GitHub credentials,
 a shell profile bridge and MAP Lab AWS SSO profiles. On Ubuntu GNOME it also
 applies portable desktop appearance preferences and the bundled wallpaper.
@@ -38,7 +38,7 @@ current and future checkouts under `~/Work` without prompting for trust.
 
 Setup configures npm's user-level global prefix as
 `~/.local/share/npm-global` and adds its `bin` directory to the shell PATH.
-Forum, Berth, Zapper, PM2, Clerk, Vercel, EAS, Cloudflare (`cf`) and Codex CLIs are
+Forum, Zapper, PM2, Clerk, Vercel, EAS, Cloudflare (`cf`) and Codex CLIs are
 installed there with npm. Global
 packages and `npm link` links share this location across all mise Node versions.
 Project dependencies remain in each project's `node_modules`.
@@ -68,8 +68,8 @@ When migrating from separate mise `npm:` installs, first run the installer
 above, then remove the superseded global registrations and installations:
 
 ```bash
-mise unuse --global --no-prune npm:@mp-lb/forum-cli npm:@mp-lb/berth npm:@mp-lb/zapper npm:pm2 npm:clerk
-mise uninstall --all npm:@mp-lb/forum-cli npm:@mp-lb/berth npm:@mp-lb/zapper npm:pm2 npm:clerk
+mise unuse --global --no-prune npm:@mp-lb/forum-cli npm:@mp-lb/zapper npm:pm2 npm:clerk
+mise uninstall --all npm:@mp-lb/forum-cli npm:@mp-lb/zapper npm:pm2 npm:clerk
 mise reshim
 ```
 

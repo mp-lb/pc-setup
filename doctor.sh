@@ -71,7 +71,6 @@ check_command "pnpm" pnpm --version
 check_command "Claude Code" claude --version
 check_command "Codex CLI" codex --version
 check_command "Forum" fm --version
-check_command "Berth" berth --version
 check_command "Zapper" zap --version
 check_command "Clerk CLI" clerk --version
 check_command "AWS CLI" aws --version
@@ -116,7 +115,7 @@ else
   error "npm: expected ~/.local/share/npm-global; run bin/install-host-clis"
   failures=$((failures + 1))
 fi
-for host_cli in fm berth zap pm2 clerk codex; do
+for host_cli in fm zap pm2 clerk codex; do
   if [ "$(command -v "$host_cli")" != "$HOME/.local/share/npm-global/bin/$host_cli" ]; then
     error "$host_cli: not resolving through the shared npm prefix"
     failures=$((failures + 1))
@@ -174,7 +173,7 @@ done
 
 # Do not let this process's activated PATH hide a broken shell bridge.
 if env -i HOME="$HOME" ZDOTDIR="${ZDOTDIR:-$HOME}" PATH=/usr/bin:/bin /bin/zsh -c '
-  for tool in mise node pnpm fm berth zap; do
+  for tool in mise node pnpm fm zap; do
     command -v "$tool" >/dev/null || exit 1
   done
   node --version >/dev/null && pnpm --version >/dev/null

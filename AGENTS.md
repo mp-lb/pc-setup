@@ -11,7 +11,7 @@ PC setup owns the host substrate and portable desktop preferences:
 - Claude Code and Codex CLI installation
 - service plugins for Codex and Claude Code
 - global instructions and Forum skills for Codex and Claude Code
-- the Forum, production Berth, and Zapper CLI installs
+- the Forum and Zapper CLI installs
 - GitHub authentication and Git credential helper setup
 - the shell bridge that activates mise and adds MAP Lab helper scripts to PATH
 - doctor/inventory scripts for checking local machine state
