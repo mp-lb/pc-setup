@@ -100,7 +100,7 @@ for instructions_file in "$HOME/.codex/AGENTS.md" "$HOME/.claude/CLAUDE.md"; do
 done
 
 log "Checking Work folder scaffold."
-for scaffold_dir in _scratch _instances _archive _meta; do
+for scaffold_dir in _scratch _instances _archive; do
   if [ -d "$PC_SETUP_WORKSPACE/$scaffold_dir" ]; then
     success "Work scaffold: $PC_SETUP_WORKSPACE/$scaffold_dir"
   else
@@ -108,11 +108,6 @@ for scaffold_dir in _scratch _instances _archive _meta; do
     failures=$((failures + 1))
   fi
 done
-if [ -s "$PC_SETUP_WORKSPACE/_meta/delivery-policies.json" ]; then
-  success "Delivery policies: $PC_SETUP_WORKSPACE/_meta/delivery-policies.json"
-else
-  note "Delivery policies: $PC_SETUP_WORKSPACE/_meta/delivery-policies.json not present"
-fi
 
 log "Checking shared npm globals."
 if [ "$(npm prefix --global 2>/dev/null)" = "$HOME/.local/share/npm-global" ]; then

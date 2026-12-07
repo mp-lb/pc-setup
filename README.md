@@ -250,9 +250,9 @@ To refresh instructions and skills without rerunning machine setup:
 ```
 
 `./bin/install-work-scaffold` creates the `~/Work` special subdirectories
-(`_scratch`, `_instances`, `_archive`, and `_meta`) and seeds
-`~/Work/_meta/delivery-policies.json` from Forum when accessible. Existing
-local edits are preserved unless `--force` is passed.
+(`_scratch`, `_instances` and `_archive`). Per-repo delivery policies live only
+in Forum (`felixsebastian/personal::wip/delivery-policies.json`); agents read
+them from there.
 
 If Forum access fails, run `fm auth login` and retry. Edit shared instructions
 and MAP Lab skills in Forum rather than their generated local copies.
