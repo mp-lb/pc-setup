@@ -4,16 +4,8 @@
 on its own invisible screen, so agents never share tabs and nothing opens,
 takes focus or sends notifications on the desktop.
 
-```sh
-agent-browser start                    # prints the browser ID (a UUID) and debug port
-agent-browser status <id>
-agent-browser list [--json]                 # with approximate memory per browser
-agent-browser stop <id>                # or: stop --all
-```
-
-Agents connect over the Chrome DevTools Protocol on the printed debug port.
-`start --visible` opens a normal desktop window instead, for when you want to
-see it directly.
+How agents use it (commands, connecting over CDP, watching in cpanel) is in the
+`browser-use` skill (`mp-lb/skills::browser-use.md`). This doc covers how it works.
 
 ## How it works
 
